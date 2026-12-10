@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://tiagoqueiros.github.io
+Sitemap: https://tiagoqueiros.github.io/sitemap.xml
