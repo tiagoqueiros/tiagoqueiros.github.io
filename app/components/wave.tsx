@@ -1,6 +1,6 @@
 "use client";
 
-import { animate } from "animejs";
+import { animate, type JSAnimation } from "animejs";
 import random from "lodash.random";
 import { useEffect, useRef } from "react";
 
@@ -18,15 +18,39 @@ export default function Wave() {
       return;
     }
 
-    startPaths.forEach((path: SVGPathElement, index: number) => {
-      animate(path, {
-        duration: random(3000, 5000),
-        ease: "inOutQuad",
-        d: endPaths?.[index]?.getAttribute("d") ?? "",
-        loop: true,
-        alternate: true,
-      });
-    });
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let animations: JSAnimation[] = [];
+
+    const stop = () => {
+      for (const animation of animations) {
+        animation.revert();
+      }
+      animations = [];
+    };
+
+    const start = () => {
+      stop();
+      if (reducedMotion.matches) {
+        return;
+      }
+      animations = Array.from(startPaths, (path, index) =>
+        animate(path, {
+          duration: random(3000, 5000),
+          ease: "inOutQuad",
+          d: endPaths?.[index]?.getAttribute("d") ?? "",
+          loop: true,
+          alternate: true,
+        }),
+      );
+    };
+
+    start();
+    reducedMotion.addEventListener("change", start);
+
+    return () => {
+      reducedMotion.removeEventListener("change", start);
+      stop();
+    };
   }, []);
 
   return (
