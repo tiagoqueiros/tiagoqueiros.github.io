@@ -12,8 +12,8 @@ importers:
         specifier: 16.2.6
         version: 16.2.6(next@16.3.8(@types/node@25.9.1)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(sass@1.89.0))(react@19.2.6)
       animejs:
-        specifier: 4.4.1
-        version: 4.4.1
+        specifier: 5.0.0
+        version: 5.0.0
       autoprefixer:
         specifier: 10.5.0
         version: 10.5.0(postcss@8.5.23)
@@ -916,8 +916,16 @@ packages:
   '@types/react@19.2.15':
     resolution: {integrity: sha512-eRwcGNHve+E8qtEQSSRl6urh+rFop4v8gm6O8rGv25CodbvFdLjA1vVQ1KkiFE0w0UPOnb8tDiFKL5lp0rtY5Q==}
 
-  animejs@4.4.1:
-    resolution: {integrity: sha512-XimhJw4vPb6tAd6Zaoa6BaspJ8UteQMKvL7Pvrt6MW/6u2UvJs0TB/LLqR1sigaiYvpVPC3Tokr9emcCMhWFhw==}
+  animejs@5.0.0:
+    resolution: {integrity: sha512-2TpH4YlpqUT9PKELB54R323vwtPrh0FXQywZEMy4vbCPnMGVrqbaoA26elR1YKRUDWnMktzmMOtp4pPDIo7AsA==}
+    peerDependencies:
+      '@types/three': '>=0.150.0'
+      three: '>=0.150.0'
+    peerDependenciesMeta:
+      '@types/three':
+        optional: true
+      three:
+        optional: true
 
   autoprefixer@10.5.0:
     resolution: {integrity: sha512-FMhOoZV4+qR6aTUALKX2rEqGG+oyATvwBt9IIzVR5rMa2HRWPkxf+P+PAJLD1I/H5/II+HuZcBJYEFBpq39ong==}
@@ -2100,7 +2108,7 @@ snapshots:
     dependencies:
       csstype: 3.2.3
 
-  animejs@4.4.1: {}
+  animejs@5.0.0: {}
 
   autoprefixer@10.5.0(postcss@8.5.23):
     dependencies:
