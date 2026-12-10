@@ -1,6 +1,23 @@
 import Hero from "@/components/hero";
 import Wave from "@/components/wave";
 import { content } from "@/config/content";
+import { siteConfig } from "@/config/site";
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: content.profile.name,
+  url: siteConfig.url,
+  image: `${siteConfig.url}${content.profile.image.url}`,
+  jobTitle: content.profile.role,
+  description: content.profile.bio,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Porto",
+    addressCountry: "PT",
+  },
+  sameAs: Object.values(content.hero.links).map((link) => link.url),
+};
 
 export default function HomePage() {
   return (
@@ -9,6 +26,13 @@ export default function HomePage() {
         <Hero profile={content.profile} hero={content.hero} />
       </div>
       <Wave />
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD built from our own config
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
     </main>
   );
 }
